@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="src/ProductCatalog.Api/ProductCatalog.Api.csproj" />
+  <Project Path="tests/ProductCatalog.Api.IntegrationTests/ProductCatalog.Api.IntegrationTests.csproj" Id="786a5b7f-2db1-4000-9613-d509a564f055" />
   <Project Path="tests/ProductCatalog.Api.UnitTests/ProductCatalog.Api.UnitTests.csproj" Id="3a350dae-8610-41ad-b42b-1c30cb5fb799" />
 </Solution>
