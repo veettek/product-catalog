@@ -1,6 +1,26 @@
+# Sample requests for the Visual Studio / VS Code REST client.
 @ProductCatalog.Api_HostAddress = http://localhost:5013
 
-GET {{ProductCatalog.Api_HostAddress}}/weatherforecast/
+### Get all products
+GET {{ProductCatalog.Api_HostAddress}}/api/products
 Accept: application/json
 
-###
+### Create a product
+POST {{ProductCatalog.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "code": "TV-55-OLED",
+  "name": "55\" OLED TV",
+  "price": 4999.99
+}
+
+### Create an invalid product (expects 400)
+POST {{ProductCatalog.Api_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "code": "",
+  "name": "",
+  "price": -1
+}
