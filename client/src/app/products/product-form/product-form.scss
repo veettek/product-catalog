@@ -1,0 +1,15 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+button {
+  align-self: flex-start;
+}
+
+.submit-error {
+  color: var(--mat-sys-error);
+  margin: 0 0 8px;
+}
