@@ -9,7 +9,9 @@
     "test": "ng test",
     "test:ci": "ng test --watch=false",
     "e2e": "playwright test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "format": "prettier --write \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" playwright.config.ts",
+    "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" \"e2e/**/*.ts\" playwright.config.ts"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
