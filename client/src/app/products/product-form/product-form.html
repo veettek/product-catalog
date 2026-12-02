@@ -1,0 +1,69 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <h2 mat-card-title>Add product</h2>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate data-testid="product-form">
+      <mat-form-field>
+        <mat-label>Code</mat-label>
+        <input
+          matInput
+          formControlName="code"
+          [maxlength]="rules.codeMaxLength"
+          data-testid="code-input"
+        />
+        <mat-hint>Letters, digits and hyphens</mat-hint>
+        @if (form.controls.code.hasError('required')) {
+          <mat-error>Code is required.</mat-error>
+        } @else if (form.controls.code.hasError('pattern')) {
+          <mat-error>Only letters, digits and hyphens are allowed.</mat-error>
+        } @else if (form.controls.code.hasError('maxlength')) {
+          <mat-error>Code cannot exceed {{ rules.codeMaxLength }} characters.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          [maxlength]="rules.nameMaxLength"
+          data-testid="name-input"
+        />
+        @if (form.controls.name.hasError('required')) {
+          <mat-error>Name is required.</mat-error>
+        } @else if (form.controls.name.hasError('maxlength')) {
+          <mat-error>Name cannot exceed {{ rules.nameMaxLength }} characters.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Price (PLN)</mat-label>
+        <input
+          matInput
+          type="number"
+          step="0.01"
+          min="0.01"
+          formControlName="price"
+          data-testid="price-input"
+        />
+        @if (form.controls.price.hasError('required')) {
+          <mat-error>Price is required.</mat-error>
+        } @else if (form.controls.price.hasError('min')) {
+          <mat-error>Price must be greater than zero.</mat-error>
+        } @else if (form.controls.price.hasError('maxDecimals')) {
+          <mat-error>Price can have at most 2 decimal places.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (submitError(); as error) {
+        <p class="submit-error" role="alert" data-testid="submit-error">{{ error }}</p>
+      }
+
+      <button mat-flat-button type="submit" [disabled]="saving()" data-testid="submit-button">
+        {{ saving() ? 'Saving…' : 'Add product' }}
+      </button>
+    </form>
+  </mat-card-content>
+</mat-card>
