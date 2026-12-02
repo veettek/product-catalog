@@ -1,0 +1,22 @@
+<div class="layout">
+  <app-product-form
+    [saving]="saving()"
+    [submitError]="saveError()"
+    (create)="createProduct($event)"
+  />
+
+  <section>
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" aria-label="Loading products" />
+    }
+
+    @if (loadError(); as error) {
+      <div class="load-error" role="alert" data-testid="load-error">
+        <span>{{ error }}</span>
+        <button mat-button type="button" (click)="loadProducts()">Retry</button>
+      </div>
+    } @else if (!loading()) {
+      <app-product-list [products]="products()" />
+    }
+  </section>
+</div>

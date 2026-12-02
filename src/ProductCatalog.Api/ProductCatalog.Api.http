@@ -10,7 +10,7 @@ POST {{ProductCatalog.Api_HostAddress}}/api/products
 Content-Type: application/json
 
 {
-  "code": "TV-55-OLED",
+  "code": "TV-55-OLED-2",
   "name": "55\" OLED TV",
   "price": 4999.99
 }
