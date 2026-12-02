@@ -19,9 +19,8 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [
     {
-      command:
-        'dotnet run --project ../src/ProductCatalog.Api --launch-profile http',
-      url: 'http://localhost:5080/health',
+      command: 'dotnet run --project ../src/ProductCatalog.Api --launch-profile http',
+      url: 'http://localhost:5013/health',
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
     },
