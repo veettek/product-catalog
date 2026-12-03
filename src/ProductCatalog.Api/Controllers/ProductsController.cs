@@ -14,7 +14,6 @@ namespace ProductCatalog.Api.Controllers;
 /// <param name="createValidator">Validator for new product requests.</param>
 [ApiController]
 [Route("api/products")]
-[Produces(MediaTypeNames.Application.Json)]
 public sealed class ProductsController(
     IProductService productService,
     IValidator<CreateProductRequest> createValidator) : ControllerBase
