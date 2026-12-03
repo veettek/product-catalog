@@ -1,4 +1,4 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 
 /**
@@ -6,5 +6,5 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
  * Angular 22 runs zoneless by default, so no Zone.js provider is needed.
  */
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient(withFetch())],
+  providers: [provideBrowserGlobalErrorListeners(), provideHttpClient()],
 };
